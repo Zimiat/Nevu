@@ -118,6 +118,7 @@ function Watch() {
     await getUniversalDecision(itemID, {
       maxVideoBitrate: quality.bitrate,
       autoAdjustQuality: quality.auto,
+      directPlay: settings.ENABLE_DIRECT_PLAY === "true",
     });
 
     let Metadata: Plex.Metadata | null = null;
@@ -159,6 +160,7 @@ function Watch() {
           ? quality.bitrate
           : parseInt(localStorage.getItem("quality") ?? "10000"),
       }),
+      directPlay: settings.ENABLE_DIRECT_PLAY === "true",
     }),
   })}`;
 
@@ -1071,6 +1073,7 @@ function Watch() {
                       await getUniversalDecision(itemID, {
                         maxVideoBitrate: qualityOption.bitrate,
                         autoAdjustQuality: quality.auto,
+                        directPlay: settings.ENABLE_DIRECT_PLAY === "true",
                       });
                       setQuality({
                         bitrate: qualityOption.original
@@ -1170,6 +1173,7 @@ function Watch() {
                       await getUniversalDecision(itemID, {
                         maxVideoBitrate: quality.bitrate,
                         autoAdjustQuality: quality.auto,
+                        directPlay: settings.ENABLE_DIRECT_PLAY === "true",
                       });
 
                       useUserSettings.getState().setSetting(
@@ -1248,6 +1252,7 @@ function Watch() {
                     await getUniversalDecision(itemID, {
                       maxVideoBitrate: quality.bitrate,
                       autoAdjustQuality: quality.auto,
+                      directPlay: settings.ENABLE_DIRECT_PLAY === "true",
                     });
 
                     useUserSettings.getState().setSetting(
@@ -1316,6 +1321,7 @@ function Watch() {
                       await getUniversalDecision(itemID, {
                         maxVideoBitrate: quality.bitrate,
                         autoAdjustQuality: quality.auto,
+                        directPlay: settings.ENABLE_DIRECT_PLAY === "true",
                       });
 
                       useUserSettings.getState().setSetting(

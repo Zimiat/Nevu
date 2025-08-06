@@ -7,6 +7,7 @@ type UserSettingsOptions =
 "DISABLE_HOME_SCREEN_LIBRARIES" |
 "AUTO_MATCH_TRACKS" |
 "AUTO_NEXT_EP" |
+"ENABLE_DIRECT_PLAY" |
 string;
 
 export interface UserSettingsState {
@@ -25,6 +26,7 @@ export const useUserSettings = create<UserSettingsState>((set) => ({
         DISABLE_HOME_SCREEN_LIBRARIES: "false",
         AUTO_MATCH_TRACKS: "true",
         AUTO_NEXT_EP: "true",
+        ENABLE_DIRECT_PLAY: "true",
     },
     setSetting: async (key, value) => {
         await axios.post(`${getBackendURL()}/user/options`, {

@@ -48,6 +48,18 @@ function SettingsPlayback() {
         />
 
         <CheckBoxOption
+          title="Enable Direct Play"
+          subtitle="Play media files directly without transcoding when possible. This reduces server load and improves playback quality."
+          checked={settings.ENABLE_DIRECT_PLAY === "true"}
+          onChange={() => {
+            setSetting(
+              "ENABLE_DIRECT_PLAY",
+              settings["ENABLE_DIRECT_PLAY"] === "true" ? "false" : "true"
+            );
+          }}
+        />
+
+        <CheckBoxOption
           title="Auto-Play Next Episode"
           subtitle="Automatically play the next episode when the current one ends."
           checked={settings.AUTO_NEXT_EP === "true"}

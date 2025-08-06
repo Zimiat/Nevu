@@ -79,6 +79,7 @@ export async function getSimilar(id: string): Promise<Plex.Metadata[]> {
 export async function getUniversalDecision(id: string, limitation: {
     autoAdjustQuality?: boolean,
     maxVideoBitrate?: number,
+    directPlay?: boolean,
 }): Promise<void> {
     await authedGet(`/video/:/transcode/universal/decision?${queryBuilder({
         ...getStreamProps(id, limitation),
@@ -105,12 +106,13 @@ export async function sendUniversalPing() {
 export function getStreamProps(key: string, limitation: {
     autoAdjustQuality?: boolean,
     maxVideoBitrate?: number,
+    directPlay?: boolean,
 }) {
     return {
         audioBoost: 700,
         autoAdjustQuality: limitation.autoAdjustQuality ? 1 : 0,
         autoAdjustSubtitle: 0,
-        directPlay: 0,
+        directPlay: limitation.directPlay ? 1 : 0,
         directStream: 1,
         directStreamAudio: 1,
         fastSeek: 1,
